@@ -9,19 +9,29 @@ const RENDER_INTERVAL_MS = 9_000
 const SENTRUM_DESTINATIONS = ['Kværnerbyen', 'Ekeberg hageby'] as const
 const OTHER_DESTINATIONS = ['Kjelsås stasjon', 'Tåsen'] as const
 
+const DELAY_THRESHOLD_MS = 60_000 // 1 minute
+
 export interface Departure {
   lineId: string
   frontText: string
+  aimedArrival: Date
   expectedArrival: Date
   realtime: boolean
+  cancelled: boolean
+  delayed: boolean
 }
 
 function callToDeparture(call: EstimatedCall): Departure {
+  const aimed = new Date(call.aimedArrivalTime)
+  const expected = new Date(call.expectedArrivalTime)
   return {
     lineId: call.serviceJourney.journeyPattern.line.id.split(':').pop()!,
     frontText: call.destinationDisplay.frontText,
-    expectedArrival: new Date(call.expectedArrivalTime),
+    aimedArrival: aimed,
+    expectedArrival: expected,
     realtime: call.realtime,
+    cancelled: call.cancellation,
+    delayed: !call.cancellation && expected.getTime() - aimed.getTime() > DELAY_THRESHOLD_MS,
   }
 }
 
@@ -32,6 +42,7 @@ const GRAPHQL_QUERY = `
       name
       estimatedCalls(timeRange: 72100, numberOfDepartures: 12) {
         realtime
+        cancellation
         aimedArrivalTime
         expectedArrivalTime
         destinationDisplay { frontText }

@@ -1,13 +1,21 @@
 <template>
-  <div class="departures">
+  <div class="departures" :class="{ 'is-cancelled': departure.cancelled }">
     <div class="lineBox">
       <span class="lineNumber">{{ departure.lineId }}</span>
-      <span class="lineName">{{ departure.frontText }}</span>
+      <div class="lineInfo">
+        <span class="lineName">{{ departure.frontText }}</span>
+        <span v-if="departure.cancelled" class="statusBadge cancelled">Innstilt</span>
+        <span v-else-if="departure.delayed" class="statusBadge delayed">Forsinket</span>
+      </div>
     </div>
-    <span class="departureTime">
-      <span v-if="departure.realtime" class="realtimeDot" />
-      {{ formattedTime }}
-    </span>
+    <div class="timeBox">
+      <span v-if="departure.realtime" class="realtimeDot" :class="{ delayed: departure.delayed }" />
+      <span v-if="departure.cancelled" class="departureTime cancelled-time">—</span>
+      <span v-else class="departureTime">
+        <span v-if="departure.delayed" class="aimedTime">{{ formattedAimedTime }}</span>
+        {{ formattedTime }}
+      </span>
+    </div>
   </div>
 </template>
 
@@ -19,4 +27,5 @@ import { formatDepartureTime } from '@/utils/formatTime'
 const props = defineProps<{ departure: Departure }>()
 
 const formattedTime = computed(() => formatDepartureTime(props.departure.expectedArrival))
+const formattedAimedTime = computed(() => formatDepartureTime(props.departure.aimedArrival))
 </script>

@@ -1,5 +1,6 @@
 export interface EstimatedCall {
   realtime: boolean
+  cancellation: boolean
   aimedArrivalTime: string
   expectedArrivalTime: string
   destinationDisplay: {
