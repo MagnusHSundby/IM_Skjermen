@@ -4,6 +4,11 @@
  * - 1–15 min      → "X min"
  * - > 15 min      → wall-clock "HH:MM"
  */
+/** Always returns wall-clock HH:MM regardless of how soon the departure is. */
+export function formatClockTime(date: Date): string {
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
 export function formatDepartureTime(expectedArrival: Date): string {
   const now = new Date()
   const timeDiff = Math.floor((expectedArrival.getTime() - now.getTime()) / 1000 / 60)

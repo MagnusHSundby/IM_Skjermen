@@ -22,10 +22,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Departure } from '@/composables/useDepartures'
-import { formatDepartureTime } from '@/utils/formatTime'
+import { formatDepartureTime, formatClockTime } from '@/utils/formatTime'
 
 const props = defineProps<{ departure: Departure }>()
 
 const formattedTime = computed(() => formatDepartureTime(props.departure.expectedArrival))
-const formattedAimedTime = computed(() => formatDepartureTime(props.departure.aimedArrival))
+const formattedAimedTime = computed(() => formatClockTime(props.departure.aimedArrival))
 </script>

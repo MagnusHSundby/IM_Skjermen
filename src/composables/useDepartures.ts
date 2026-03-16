@@ -9,7 +9,7 @@ const RENDER_INTERVAL_MS = 9_000
 const SENTRUM_DESTINATIONS = ['Kværnerbyen', 'Ekeberg hageby'] as const
 const OTHER_DESTINATIONS = ['Kjelsås stasjon', 'Tåsen'] as const
 
-const DELAY_THRESHOLD_MS = 60_000 // 1 minute
+const DELAY_THRESHOLD_MS = 4 * 60_000 // 4 minutes
 
 export interface Departure {
   lineId: string
