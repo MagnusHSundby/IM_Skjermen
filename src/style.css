@@ -88,8 +88,9 @@ h3::before {
   padding: 1.2vh 1.5vw;
   border-radius: var(--box-radius);
   box-shadow: var(--box-shadow);
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 14px clamp(40px, 5vh, 56px) 1fr auto;
+  column-gap: 1vw;
   align-items: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -97,12 +98,6 @@ h3::before {
 .departures:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.lineBox {
-  display: flex;
-  align-items: center;
-  gap: 1vw;
 }
 
 .lineNumber {
@@ -132,9 +127,9 @@ h3::before {
   gap: 6px;
 }
 
-@keyframes scheduledPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.35; transform: scale(0.75); }
+@keyframes dotPulse {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
 }
 
 .realtimeDot {
@@ -144,6 +139,8 @@ h3::before {
   border-radius: 50%;
   display: inline-block;
   flex-shrink: 0;
+  justify-self: center;
+  animation: dotPulse 2s ease-in-out infinite;
 }
 
 .realtimeDot.delayed {
@@ -153,7 +150,7 @@ h3::before {
 .realtimeDot.scheduled {
   background: transparent;
   border: 2px solid #aaa;
-  animation: scheduledPulse 2.4s ease-in-out infinite;
+  animation: dotPulse 2.4s ease-in-out infinite;
 }
 
 .lineInfo {
@@ -162,11 +159,11 @@ h3::before {
   gap: 2px;
 }
 
-.timeBox {
+.timeInfo {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-shrink: 0;
+  justify-content: flex-end;
 }
 
 .aimedTime {

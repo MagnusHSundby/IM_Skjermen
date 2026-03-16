@@ -1,27 +1,22 @@
 <template>
   <div class="departures" :class="{ 'is-cancelled': departure.cancelled }">
-    <div class="lineBox">
-      <span class="lineNumber">{{ departure.lineId }}</span>
-      <div class="lineInfo">
-        <span class="lineName">{{ departure.frontText }}</span>
-        <span v-if="departure.cancelled" class="statusBadge cancelled">Innstilt</span>
-        <span v-else-if="departure.delayed" class="statusBadge delayed">Forsinket</span>
-      </div>
+    <span
+      class="realtimeDot"
+      :class="{ delayed: departure.delayed, scheduled: !departure.realtime }"
+      :style="departure.cancelled ? { visibility: 'hidden' } : {}"
+    />
+    <span class="lineNumber">{{ departure.lineId }}</span>
+    <div class="lineInfo">
+      <span class="lineName">{{ departure.frontText }}</span>
+      <span v-if="departure.cancelled" class="statusBadge cancelled">Innstilt</span>
+      <span v-else-if="departure.delayed" class="statusBadge delayed">Forsinket</span>
     </div>
-    <div class="timeBox">
-      <span
-        v-if="!departure.cancelled"
-        class="realtimeDot"
-        :class="{
-          delayed: departure.delayed,
-          scheduled: !departure.realtime,
-        }"
-      />
+    <div class="timeInfo">
       <span v-if="departure.cancelled" class="departureTime cancelled-time">—</span>
-      <span v-else class="departureTime">
+      <template v-else>
         <span v-if="departure.delayed" class="aimedTime">{{ formattedAimedTime }}</span>
-        {{ formattedTime }}
-      </span>
+        <span class="departureTime">{{ formattedTime }}</span>
+      </template>
     </div>
   </div>
 </template>
