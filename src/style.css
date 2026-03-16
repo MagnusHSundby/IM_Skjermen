@@ -89,7 +89,7 @@ h3::before {
   border-radius: var(--box-radius);
   box-shadow: var(--box-shadow);
   display: grid;
-  grid-template-columns: 14px clamp(40px, 5vh, 56px) 1fr auto;
+  grid-template-columns: clamp(40px, 5vh, 56px) 1fr auto 14px;
   column-gap: 1vw;
   align-items: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -127,11 +127,6 @@ h3::before {
   gap: 6px;
 }
 
-@keyframes dotPulse {
-  0%, 100% { opacity: 1;    transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(0.7); }
-}
-
 .realtimeDot {
   width: 10px;
   height: 10px;
@@ -140,7 +135,6 @@ h3::before {
   display: inline-block;
   flex-shrink: 0;
   justify-self: center;
-  animation: dotPulse 2s ease-in-out infinite;
 }
 
 .realtimeDot.delayed {
@@ -150,7 +144,6 @@ h3::before {
 .realtimeDot.scheduled {
   background: transparent;
   border: 2px solid #aaa;
-  animation: dotPulse 2.4s ease-in-out infinite;
 }
 
 .lineInfo {

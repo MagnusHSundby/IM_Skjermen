@@ -1,10 +1,5 @@
 <template>
   <div class="departures" :class="{ 'is-cancelled': departure.cancelled }">
-    <span
-      class="realtimeDot"
-      :class="{ delayed: departure.delayed, scheduled: !departure.realtime }"
-      :style="departure.cancelled ? { visibility: 'hidden' } : {}"
-    />
     <span class="lineNumber">{{ departure.lineId }}</span>
     <div class="lineInfo">
       <span class="lineName">{{ departure.frontText }}</span>
@@ -18,6 +13,11 @@
         <span class="departureTime">{{ formattedTime }}</span>
       </template>
     </div>
+    <span
+      class="realtimeDot"
+      :class="{ delayed: departure.delayed, scheduled: !departure.realtime }"
+      :style="departure.cancelled ? { visibility: 'hidden' } : {}"
+    />
   </div>
 </template>
 
