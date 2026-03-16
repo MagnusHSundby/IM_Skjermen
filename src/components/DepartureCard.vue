@@ -9,7 +9,14 @@
       </div>
     </div>
     <div class="timeBox">
-      <span v-if="departure.realtime" class="realtimeDot" :class="{ delayed: departure.delayed }" />
+      <span
+        v-if="!departure.cancelled"
+        class="realtimeDot"
+        :class="{
+          delayed: departure.delayed,
+          scheduled: !departure.realtime,
+        }"
+      />
       <span v-if="departure.cancelled" class="departureTime cancelled-time">—</span>
       <span v-else class="departureTime">
         <span v-if="departure.delayed" class="aimedTime">{{ formattedAimedTime }}</span>

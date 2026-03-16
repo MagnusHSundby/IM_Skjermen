@@ -132,6 +132,11 @@ h3::before {
   gap: 6px;
 }
 
+@keyframes scheduledPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(0.75); }
+}
+
 .realtimeDot {
   width: 10px;
   height: 10px;
@@ -143,6 +148,12 @@ h3::before {
 
 .realtimeDot.delayed {
   background: var(--delayed-color);
+}
+
+.realtimeDot.scheduled {
+  background: transparent;
+  border: 2px solid #aaa;
+  animation: scheduledPulse 2.4s ease-in-out infinite;
 }
 
 .lineInfo {
